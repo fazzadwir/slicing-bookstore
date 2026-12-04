@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* Token desain dari export Stitch (design/stitch-export.html, bagian tailwind.config).
+   Nama class sama dengan export, misalnya bg-surface-panel, px-gutter-md, text-body-md. */
+@theme {
+  --color-surface: #0d1117;
+  --color-surface-panel: #161b22;
+  --color-surface-hover: #1f242c;
+  --color-on-surface: #e6edf3;
+  --color-on-surface-muted: #9198a1;
+  --color-border-subtle: #30363d;
+  --color-primary: #238636;
+  --color-primary-hover: #2ea043;
+  --color-on-primary: #ffffff;
+  --color-status-online: #3fb950;
+  --color-error: #da3633;
+  --color-on-error: #ffffff;
+  --color-error-container: #410003;
+  --color-on-error-container: #ffb4ac;
+  --color-error-text: #ff897f;
+  --color-role-admin-bg: #27193f;
+  --color-role-admin-text: #d2a8ff;
+  --color-role-admin-border: #8957e5;
+  --color-scrim: #010409;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 32px;
+
+  --font-headline: "Alata", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 400;
+  --text-headline-md: 18px;
+  --text-headline-md--line-height: 24px;
+  --text-headline-md--letter-spacing: -0.1px;
+  --text-headline-md--font-weight: 400;
+  --text-title-sm: 15px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  color-scheme: dark; /* scrollbar dan dropdown <select> ikut gelap */
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Komponen yang berulang di semua layar export. Isinya disalin dari class di export. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border font-label text-label-lg transition-colors duration-100 ease-state-change focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-primary hover:bg-primary-hover text-on-primary border-primary focus-visible:ring-status-online;
+}
+@utility btn-secondary {
+  @apply btn bg-surface-panel hover:bg-surface-hover text-on-surface border-border-subtle focus-visible:ring-on-surface-muted;
+}
+@utility btn-danger {
+  @apply btn bg-error text-on-error border-error focus-visible:ring-error-text;
+}
+@utility btn-icon {
+  @apply inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-panel transition-colors duration-100 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface-muted;
+}
+@utility btn-icon-danger {
+  @apply inline-flex items-center justify-center w-8 h-8 rounded-sm text-error-text hover:bg-error-container hover:text-on-error-container transition-colors duration-100 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error;
+}
+@utility field-label {
+  @apply font-label text-label-sm text-on-surface;
+}
+@utility field-input {
+  @apply w-full rounded-sm bg-surface border border-border-subtle px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-on-surface-muted aria-invalid:border-error;
+}
+@utility field-error {
+  @apply font-label text-label-sm text-error-text;
+}
+@utility field-hint {
+  @apply font-label text-label-sm text-on-surface-muted;
+}
+@utility th {
+  @apply px-gutter-md py-3 font-label text-label-sm text-on-surface-muted;
+}
+@utility td {
+  @apply px-gutter-md py-3 font-body text-body-md;
+}
