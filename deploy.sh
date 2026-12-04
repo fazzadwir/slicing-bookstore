@@ -21,7 +21,7 @@ npm test
 npm run build
 
 echo "==> [2/3] upload ke $HOST"
-tar -C dist -czf - . | ssh "$HOST" 'rm -rf ~/slicing-bookstore.new && mkdir ~/slicing-bookstore.new && tar -C ~/slicing-bookstore.new -xzf -'
+COPYFILE_DISABLE=1 tar --no-xattrs -C dist -czf - . | ssh "$HOST" 'rm -rf ~/slicing-bookstore.new && mkdir ~/slicing-bookstore.new && tar -C ~/slicing-bookstore.new -xzf -'
 
 echo "==> [3/3] pasang (mungkin diminta password sudo)"
 # Salin ke dist.tmp dulu lalu mv, supaya Caddy tidak pernah melihat folder setengah jadi.

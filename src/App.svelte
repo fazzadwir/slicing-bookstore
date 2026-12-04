@@ -1,4 +1,6 @@
 <script>
+  import { auth } from './lib/auth.svelte.js'
+  import Login from './lib/Login.svelte'
   import Sidebar from './lib/Sidebar.svelte'
   import { toasts } from './lib/toast.svelte.js'
   import Books from './pages/Books.svelte'
@@ -20,15 +22,19 @@
 
 <svelte:window onhashchange={() => (route = current())} />
 
-<div class="min-h-screen flex bg-surface text-on-surface">
-  <Sidebar {route} />
+{#if !auth.token}
+  <Login />
+{:else}
+  <div class="min-h-screen flex bg-surface text-on-surface">
+    <Sidebar {route} />
 
-  <main class="flex-1 min-w-0 bg-surface p-page-margin">
-    <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
-      <Page />
-    </div>
-  </main>
-</div>
+    <main class="flex-1 min-w-0 bg-surface p-page-margin">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+        <Page />
+      </div>
+    </main>
+  </div>
+{/if}
 
 <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-gutter-sm w-80 pointer-events-none" aria-live="polite">
   {#each toasts as t (t.id)}
