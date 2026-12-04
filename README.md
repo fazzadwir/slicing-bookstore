@@ -33,7 +33,7 @@ Buka `http://localhost:5173/app/`. API lokal tidak memakai basic auth, jadi user
 Ingin memakai data di VPS? Arahkan proxy ke sana, lalu login dengan akun `admin` atau `dev`:
 
 ```sh
-API_URL=http://157.20.254.30 npm run dev
+API_URL=http://<ip-vps> npm run dev
 ```
 
 Vite meneruskan request `/books`, `/customers`, `/users`, dan `/health` ke `localhost:8080` (lihat `vite.config.js`). Browser melihatnya sebagai satu origin, jadi API tidak perlu CORS.
@@ -81,10 +81,10 @@ UI disajikan Caddy di `http://<ip-vps>/app/` sebagai file statis tanpa basic aut
 
 Sekali saja: pasang blok `/app/` dari `learn-api/deploy/Caddyfile` di VPS (langkahnya di `learn-api/NOTES.md`, bagian "Deploy UI").
 
-Setiap update:
+Setiap update (alamat VPS ada di `NOTES.md` repo API, yang private):
 
 ```sh
-./deploy.sh
+DEPLOY_HOST=user@<ip-vps> ./deploy.sh
 ```
 
 Script ini menjalankan test dan build, meng-upload `dist/`, lalu memasangnya ke `/opt/slicing-bookstore/dist`. Versi sebelumnya disimpan sebagai `dist.prev`. Password sudo VPS diminta sekali.
