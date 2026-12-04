@@ -1,6 +1,6 @@
 # Bookstore Admin (slicing-bookstore)
 
-UI admin toko buku hasil slicing desain Google Stitch ke Svelte. Semua data diambil langsung dari [Bookstore API](../learn-api) (repo `learn-api`), tanpa data dummy.
+UI admin toko buku hasil slicing desain Google Stitch ke Svelte. Semua data diambil langsung dari [Bookstore API](https://github.com/fazzadwir/api-bookstore) (repo `api-bookstore`, private), tanpa data dummy.
 
 Stack: Svelte 5 + Vite, Tailwind CSS v4. Tanpa SvelteKit, router, atau state library.
 
@@ -13,17 +13,65 @@ Stack: Svelte 5 + Vite, Tailwind CSS v4. Tanpa SvelteKit, router, atau state lib
 5. `src/pages/Books.svelte`: contoh halaman lengkap. `Customers.svelte` dan `Users.svelte` memakai pola yang sama.
 6. `src/lib/*.svelte`: komponen kecil (Modal, Field, Pagination, dll).
 
+## Setup di mesin baru
+
+UI butuh API yang berjalan, jadi siapkan kedua repo berdampingan dalam satu folder:
+
+```
+Code/
+  learn-api/           repo api-bookstore (API Go)
+  slicing-bookstore/   repo ini (UI)
+```
+
+### 1. Pasang tool
+
+| Tool | Versi | Untuk |
+|---|---|---|
+| Go | 1.27.4+ (lihat `go.mod` di repo API) | API |
+| PostgreSQL | 17 | database lokal |
+| Node.js | 20.19+ atau 22.12+ (syarat Vite 8) | UI |
+| GitHub CLI (`gh`) | - | clone repo API yang private |
+
+macOS:
+
+```sh
+brew install go postgresql@17 node gh
+brew services start postgresql@17
+```
+
+### 2. Clone kedua repo
+
+Repo API private: akun GitHub kamu harus punya akses ke `fazzadwir/api-bookstore`.
+
+```sh
+gh auth login                                     # sekali per mesin
+gh repo clone fazzadwir/api-bookstore learn-api   # nama folder learn-api, dipakai di perintah di bawah
+git clone https://github.com/fazzadwir/slicing-bookstore.git
+```
+
+### 3. Siapkan database lokal
+
+```sh
+cd learn-api
+createdb bookstore
+psql bookstore -f schema.sql
+psql bookstore -f seed.sql      # 20 buku, 12 customer, 5 user
+```
+
+Untuk jalan di laptop tidak ada secret atau file `.env` yang perlu disalin: API membaca environment variable biasa (lihat README repo API).
+
 ## Menjalankan di laptop
 
-Prasyarat: Node.js 20.19+ atau 22.12+ (syarat Vite 8), dan Bookstore API berjalan di `localhost:8080` (lihat README di `learn-api`).
+Dari folder `Code/`, setelah setup di atas:
 
 ```sh
 # terminal 1: API
-cd ../learn-api
+cd learn-api
 export DATABASE_URL=postgres://localhost:5432/bookstore
 ALLOW_RESET=true go run .
 
 # terminal 2: UI
+cd slicing-bookstore
 npm install
 npm run dev
 ```
@@ -79,9 +127,9 @@ Login memakai akun basic auth Caddy di VPS (`admin` / `dev`), karena API tahap 1
 
 UI disajikan Caddy di `http://<ip-vps>/app/` sebagai file statis tanpa basic auth. Data tetap dikunci: semua request API butuh login.
 
-Sekali saja: pasang blok `/app/` dari `learn-api/deploy/Caddyfile` di VPS (langkahnya di `learn-api/NOTES.md`, bagian "Deploy UI").
+Sekali saja: pasang blok `/app/` dari `deploy/Caddyfile` repo API di VPS (langkahnya di `NOTES.md` repo API, bagian "Deploy UI").
 
-Setiap update (alamat VPS ada di `NOTES.md` repo API, yang private):
+Setiap update (alamat VPS, SSH key, dan akun ada di `NOTES.md` repo API, bagian "Mesin deploy baru"):
 
 ```sh
 DEPLOY_HOST=user@<ip-vps> ./deploy.sh
