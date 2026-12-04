@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deploy UI ke VPS (jalankan dari laptop):
 #
-#   ./deploy.sh
+#   DEPLOY_HOST=user@ip-vps ./deploy.sh
 #
 # Yang dilakukan:
 #   1. npm test + build (dist/)
@@ -9,10 +9,11 @@
 #   3. pasang ke /opt/slicing-bookstore/dist (versi lama disimpan sebagai dist.prev)
 #
 # Caddy menyajikan folder itu di http://<ip>/app/ (lihat deploy/Caddyfile di repo learn-api).
-# Ganti tujuan tanpa mengedit file: DEPLOY_HOST=user@ip ./deploy.sh
+# Alamat VPS sengaja tidak ditulis di repo (repo public). Agar tidak mengetik ulang,
+# simpan di shell: export DEPLOY_HOST=user@ip-vps
 set -euo pipefail
 
-HOST="${DEPLOY_HOST:-fazza@<ip-vps>}"
+HOST="${DEPLOY_HOST:?isi DEPLOY_HOST, contoh: DEPLOY_HOST=user@ip-vps ./deploy.sh}"
 
 cd "$(dirname "$0")"
 

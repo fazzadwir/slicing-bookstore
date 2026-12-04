@@ -81,10 +81,10 @@ UI disajikan Caddy di `http://<ip-vps>/app/` sebagai file statis tanpa basic aut
 
 Sekali saja: pasang blok `/app/` dari `learn-api/deploy/Caddyfile` di VPS (langkahnya di `learn-api/NOTES.md`, bagian "Deploy UI").
 
-Setiap update:
+Setiap update (alamat VPS ada di `NOTES.md` repo API, yang private):
 
 ```sh
-./deploy.sh
+DEPLOY_HOST=user@<ip-vps> ./deploy.sh
 ```
 
 Script ini menjalankan test dan build, meng-upload `dist/`, lalu memasangnya ke `/opt/slicing-bookstore/dist`. Versi sebelumnya disimpan sebagai `dist.prev`. Password sudo VPS diminta sekali.
