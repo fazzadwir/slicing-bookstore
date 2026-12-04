@@ -1,4 +1,6 @@
 <script>
+  import { auth, logout } from './auth.svelte.js'
+
   let { route } = $props()
 
   const menu = [
@@ -48,7 +50,16 @@
     </nav>
   </div>
 
-  <div class="p-gutter-md border-t border-border-subtle">
+  <div class="p-gutter-md border-t border-border-subtle flex flex-col gap-gutter-xs">
+    <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm">
+      <span class="flex items-center gap-gutter-sm min-w-0 font-body text-body-sm text-on-surface">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">account_circle</span>
+        <span class="truncate">{auth.user}</span>
+      </span>
+      <button type="button" class="btn-icon" aria-label="Keluar" title="Keluar" onclick={() => logout()}>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </button>
+    </div>
     <div class="flex items-center gap-gutter-sm px-gutter-sm py-1.5" role="status">
       <span class="inline-block w-2 h-2 rounded-full shrink-0 {online ? 'bg-status-online' : 'bg-error'}" aria-hidden="true"></span>
       <span class="font-body text-body-sm text-on-surface-muted">{online ? 'Server online' : 'Server offline'}</span>

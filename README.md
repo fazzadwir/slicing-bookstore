@@ -6,7 +6,7 @@ Stack: Svelte 5 + Vite, Tailwind CSS v4. Tanpa SvelteKit, router, atau state lib
 
 ## Urutan membaca kode
 
-1. `design/stitch-export.html`: desain asli dari Stitch (11 layar). Buka di browser.
+1. `design/stitch-export.html`: desain asli dari Stitch (11 layar). Buka di browser. Halaman login tidak ada di export; dibuat dari komponen yang sama.
 2. `src/app.css`: token desain (warna, spasi, font) dari export, plus class komponen seperti `btn-primary` dan `field-input`.
 3. `src/lib/api.js`: satu fungsi `request()` untuk semua panggilan API.
 4. `src/lib/crud.svelte.js`: alur daftar, tambah, edit, hapus, dan cara error API ditampilkan. **Pahami file ini dulu.**
@@ -28,7 +28,13 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173/app/`.
+Buka `http://localhost:5173/app/`. API lokal tidak memakai basic auth, jadi username dan password apa saja diterima di halaman login.
+
+Ingin memakai data di VPS? Arahkan proxy ke sana, lalu login dengan akun `admin` atau `dev`:
+
+```sh
+API_URL=http://157.20.254.30 npm run dev
+```
 
 Vite meneruskan request `/books`, `/customers`, `/users`, dan `/health` ke `localhost:8080` (lihat `vite.config.js`). Browser melihatnya sebagai satu origin, jadi API tidak perlu CORS.
 
@@ -58,9 +64,20 @@ Error dari API (`{"error": "..."}`):
 | 409 | banner merah di form, mis. "Email sudah dipakai" |
 | 5xx / server mati | toast merah, modal tetap terbuka |
 
+## Login
+
+Login memakai akun basic auth Caddy di VPS (`admin` / `dev`), karena API tahap 1 belum punya endpoint login.
+
+- Halaman login mengecek kredensial dengan memanggil `GET /books?limit=1`: `200` berarti benar, `401` berarti salah.
+- Kredensial disimpan di `sessionStorage` (`src/lib/auth.svelte.js`) dan dikirim sebagai header `Authorization: Basic ...` di setiap request. Isinya hilang saat tab ditutup.
+- Setiap request juga mengirim `X-Requested-With: bookstore-ui`. Caddy memakai header ini untuk tidak memunculkan pop-up login bawaan browser saat password salah.
+- Bila API menolak di tengah sesi (mis. password diganti), UI kembali ke halaman login dengan pesan "Sesi berakhir".
+
+> Selama VPS belum memakai HTTPS (belum ada domain), password terkirim tanpa enkripsi. Jangan pakai password yang juga dipakai di tempat lain.
+
 ## Deploy ke VPS
 
-UI disajikan Caddy di `http://<ip-vps>/app/`, di balik basic auth yang sama dengan API.
+UI disajikan Caddy di `http://<ip-vps>/app/` sebagai file statis tanpa basic auth. Data tetap dikunci: semua request API butuh login.
 
 Sekali saja: pasang blok `/app/` dari `learn-api/deploy/Caddyfile` di VPS (langkahnya di `learn-api/NOTES.md`, bagian "Deploy UI").
 
