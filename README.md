@@ -131,6 +131,17 @@ Sekali saja: pasang blok `/app/` dari `deploy/Caddyfile` repo API di VPS (langka
 
 Setiap update: merge ke `main`. GitHub Actions (`.github/workflows/ci.yml`) menjalankan `npm test` dan `npm run build` di setiap PR dan push, lalu men-deploy push ke `main` yang lolos dengan `./deploy.sh`. PR tidak pernah men-deploy. Log ada di tab Actions.
 
+Alur update dengan auto-merge (PR di-merge otomatis begitu job `test` lulus, lalu langsung deploy):
+
+```sh
+git switch -c fitur-x
+# ubah kode, commit
+git push -u origin fitur-x
+gh pr create --fill && gh pr merge --auto --squash
+```
+
+Ruleset `main: test wajib lulus` (Settings > Rules) mewajibkan job `test` lulus sebelum apa pun masuk ke `main`, jadi push langsung ke `main` ditolak. Bila `test` merah, PR tidak di-merge dan VPS tidak berubah; perbaiki lalu push lagi ke branch yang sama. Membatalkan auto-merge: `gh pr merge --disable-auto`.
+
 Secret repo yang dibutuhkan (Settings > Secrets and variables > Actions; cara membuatnya di `docs/deploy.md` repo API, langkah 10):
 
 | Secret | Isi |
