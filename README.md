@@ -129,10 +129,20 @@ UI disajikan Caddy di `http://<ip-vps>/app/` sebagai file statis tanpa basic aut
 
 Sekali saja: pasang blok `/app/` dari `deploy/Caddyfile` repo API di VPS (langkahnya di `NOTES.md` repo API, bagian "Deploy UI").
 
-Setiap update (alamat VPS, SSH key, dan akun ada di `NOTES.md` repo API, bagian "Mesin deploy baru"):
+Setiap update: merge ke `main`. GitHub Actions (`.github/workflows/ci.yml`) menjalankan `npm test` dan `npm run build` di setiap PR dan push, lalu men-deploy push ke `main` yang lolos dengan `./deploy.sh`. PR tidak pernah men-deploy. Log ada di tab Actions.
+
+Secret repo yang dibutuhkan (Settings > Secrets and variables > Actions; cara membuatnya di `docs/deploy.md` repo API, langkah 10):
+
+| Secret | Isi |
+|---|---|
+| `DEPLOY_SSH_KEY` | private key SSH khusus CI |
+| `DEPLOY_HOST` | `deploy@<ip-vps>` |
+| `DEPLOY_KNOWN_HOSTS` | host key VPS (`ssh-keyscan -t ed25519 <ip-vps>`) |
+
+Deploy manual dari laptop (alamat VPS dan cara mendaftarkan SSH key ada di `NOTES.md` repo API, bagian "Mesin deploy baru"):
 
 ```sh
-DEPLOY_HOST=user@<ip-vps> ./deploy.sh
+DEPLOY_HOST=deploy@<ip-vps> ./deploy.sh
 ```
 
-Script ini menjalankan test dan build, meng-upload `dist/`, lalu memasangnya ke `/opt/slicing-bookstore/dist`. Versi sebelumnya disimpan sebagai `dist.prev`. Password sudo VPS diminta sekali.
+Script ini menjalankan test dan build, meng-upload `dist/`, lalu memasangnya ke `/opt/slicing-bookstore/dist`. Versi sebelumnya disimpan sebagai `dist.prev`. Bila `/app/` tidak merespons `200` setelah dipasang, script otomatis kembali ke `dist.prev`. Tidak ada prompt password: user `deploy` memiliki folder itu.
