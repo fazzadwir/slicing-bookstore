@@ -1,6 +1,6 @@
 # Bookstore Admin (slicing-bookstore)
 
-UI admin toko buku hasil slicing desain Google Stitch ke Svelte. Semua data diambil langsung dari [Bookstore API](https://github.com/fazzadwir/api-bookstore) (repo `api-bookstore`, private), tanpa data dummy.
+UI admin toko buku hasil slicing desain Google Stitch ke Svelte. Semua data diambil langsung dari [Bookstore API](https://github.com/fazzadwir/api-bookstore) (repo `api-bookstore`), tanpa data dummy.
 
 Stack: Svelte 5 + Vite, Tailwind CSS v4. Tanpa SvelteKit, router, atau state library.
 
@@ -30,7 +30,7 @@ Code/
 | Go | 1.27.4+ (lihat `go.mod` di repo API) | API |
 | PostgreSQL | 17 | database lokal |
 | Node.js | 20.19+ atau 22.12+ (syarat Vite 8) | UI |
-| GitHub CLI (`gh`) | - | clone repo API yang private |
+| GitHub CLI (`gh`) | - | membuka PR dengan auto-merge |
 
 macOS:
 
@@ -41,11 +41,8 @@ brew services start postgresql@17
 
 ### 2. Clone kedua repo
 
-Repo API private: akun GitHub kamu harus punya akses ke `fazzadwir/api-bookstore`.
-
 ```sh
-gh auth login                                     # sekali per mesin
-gh repo clone fazzadwir/api-bookstore learn-api   # nama folder learn-api, dipakai di perintah di bawah
+git clone https://github.com/fazzadwir/api-bookstore.git learn-api   # nama folder learn-api, dipakai di perintah di bawah
 git clone https://github.com/fazzadwir/slicing-bookstore.git
 ```
 
